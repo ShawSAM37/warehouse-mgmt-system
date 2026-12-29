@@ -13,22 +13,22 @@ from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
 # Project imports
-from src.wms.reporting.calculations import (
+from wms.reporting.calculations import (
     get_current_stock_levels, calculate_inventory_turnover, get_low_stock_products,
     calculate_days_of_supply, calculate_supplier_performance, get_delivery_accuracy_metrics,
     calculate_storage_utilization, get_batch_expiry_alerts, get_consumption_trends,
     calculate_fifo_efficiency
 )
-from src.wms.reporting.schemas import (
+from wms.reporting.schemas import (
     ProductStockLevel, SupplierPerformanceMetric, StorageUtilizationReport,
     BatchExpiryAlert, TimeSeriesDataPoint, PriorityLevel
 )
-from src.wms.inventory.models import (
+from wms.inventory.models import (
     InventoryBatch, InventoryTransaction, Product, Supplier, 
     PurchaseOrder, PurchaseOrderLineItem, StorageLocation
 )
-from src.wms.enums import TransactionType, POStatus, UnitOfMeasurement, StorageType, StockType
-from src.wms.utils.db import Base
+from wms.enums import TransactionType, POStatus, UnitOfMeasurement, StorageType, StockType
+from wms.utils.db import Base
 
 # Test constants
 TEST_PRODUCT_CODE = "TEST-PROD-001"

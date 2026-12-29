@@ -19,11 +19,11 @@ from pydantic import BaseModel, Field, validator
 from sqlalchemy.orm import Session
 
 # Project imports
-from src.wms.auth import require_permission, require_roles, get_current_active_user, User, Permission
-from src.wms.shared.enums import UserRole
-from src.wms.utils.db import get_db
-from src.wms.ml.forecasting import ForecastingService, create_forecast_for_product, batch_forecast
-from src.wms.ml.anomaly import AnomalyDetectionService, detect_anomalies_for_product, batch_anomaly_detection
+from wms.auth import require_permission, require_roles, get_current_active_user, User, Permission
+from wms.shared.enums import UserRole
+from wms.utils.db import get_db
+from wms.models.forecasting import ForecastingService, create_forecast_for_product, batch_forecast
+from wms.models.Anomaly import AnomalyDetectionService, detect_anomalies_for_product, batch_anomaly_detection
 
 # Configure logging
 logger = logging.getLogger(__name__)

@@ -20,7 +20,6 @@ from typing import List, Dict, Any, Optional, Set
 from urllib.parse import urlparse
 
 from fastapi import Request, Response, HTTPException, status
-from fastapi.middleware.base import BaseHTTPMiddleware
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.types import ASGIApp
@@ -28,11 +27,11 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 
 # Project imports
-from src.wms.utils.cache import CacheManager
-from src.wms.utils.config import config
-from src.wms.utils.db import get_db
-from src.wms.auth.authentication import get_current_user, User, auth_service
-from src.wms.shared.enums import UserRole
+from wms.utils.cache import CacheManager
+from wms.utils.config import config
+from wms.utils.db import get_db
+from wms.auth.authentication import get_current_user, User, auth_service
+from wms.shared.enums import UserRole
 
 # Configure logging
 logger = logging.getLogger(__name__)

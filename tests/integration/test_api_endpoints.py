@@ -13,9 +13,9 @@ from sqlalchemy.orm import sessionmaker, Session
 from sqlalchemy.pool import StaticPool
 
 # Project imports
-from src.wms.main import app
-from src.wms.utils.db import Base, get_db
-from src.wms.enums import TransactionType, UnitOfMeasurement, StorageType, StockType
+from wms.main import app
+from wms.utils.db import Base, get_db
+from wms.enums import TransactionType, UnitOfMeasurement, StorageType, StockType
 
 # Test database configuration
 TEST_DATABASE_URL = "sqlite:///:memory:"

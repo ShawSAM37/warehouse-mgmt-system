@@ -204,7 +204,7 @@ def init_db():
         
         # Import all modules that define models
         # IMPORTANT: As new model modules are added, import them here
-        from ..inventory import orm_models
+        from ..inventory import models as _inventory_models  # noqa: F401
         # Uncomment these as they are implemented:
         # from ..gate_entry import orm_models
         # from ..quality import orm_models

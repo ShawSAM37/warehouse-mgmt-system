@@ -126,7 +126,7 @@ def get_auth_status() -> dict:
         dict: Status information including available permissions and roles
     """
     try:
-        from src.wms.shared.enums import UserRole
+        from wms.shared.enums import UserRole
         
         return {
             "version": __version__,
@@ -265,14 +265,4 @@ else:
 # Log available components for debugging
 logger.debug(f"Exported {len(__all__)} auth components")
 logger.debug(f"Available permissions: {len(Permission) if 'Permission' in locals() else 0}")
-
-# ================================
-# Usage Examples (in docstring)
-# ================================
-
-"""
-USAGE EXAMPLES
-==============
-
-## FastAPI Integration
 

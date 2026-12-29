@@ -565,4 +565,27 @@ async def get_fifo_efficiency_report(
         
         # Get products to analyze
         query = db.query(Product).filter(Product.is_active == True)
-        if product_code_list
+        if product_code_list:
+            query = query.filter(Product.product_code.in_(product_code_list))
+
+        products = query.all()
+        reports: List[FIFOEfficiencyReport] = []
+        for product in products:
+            report = calculate_fifo_efficiency(db, product.product_code)
+            if report is not None:
+                if min_efficiency is None or report.efficiency_score >= min_efficiency:
+                    reports.append(report)
+
+        return reports
+    except SQLAlchemyError as e:
+        logger.error(f"Database error in get_fifo_efficiency_report: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Database error while generating FIFO efficiency report"
+        )
+    except Exception as e:
+        logger.error(f"Error in get_fifo_efficiency_report: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Error generating FIFO efficiency report"
+        )

@@ -60,21 +60,13 @@ docker-compose*
 .dockerignore
 
 # Environment
-.env.local
-.env.development
-.env.test
-.env.production
+.env
+.env*
+!.env.example
 
-# Temporary files
-tmp/
-temp/
-*.tmp
-*.temp
-
-# Node modules (if any)
-node_modules/
-
-# Database
+# Generated runtime artifacts
+/models/
+warehouse.db
 *.db
 *.sqlite
 *.sqlite3

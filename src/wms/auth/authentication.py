@@ -27,8 +27,8 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 # Project imports
-from src.wms.shared.enums import UserRole
-from src.wms.utils.db import Base, get_db
+from wms.shared.enums import UserRole
+from wms.utils.db import Base, get_db
 
 # Configure logging
 logger = logging.getLogger(__name__)
@@ -81,7 +81,7 @@ class User(Base):
 
 class UserBase(BaseModel):
     """Base user schema with common fields."""
-    username: str = Field(..., min_length=3, max_length=50, regex=r'^[a-zA-Z0-9_]+$')
+    username: str = Field(..., min_length=3, max_length=50, pattern=r'^[a-zA-Z0-9_]+$')
     email: EmailStr
     roles: List[UserRole] = Field(default=[UserRole.VIEWER])
     

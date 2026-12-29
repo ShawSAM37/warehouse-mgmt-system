@@ -43,11 +43,11 @@ except ImportError:
 # Project imports
 try:
     from sqlalchemy.orm import Session
-    from src.wms.utils.db import get_db
-    from src.wms.utils.cache import CacheManager
-    from src.wms.inventory.models import InventoryTransaction, QualityCheck, Supplier, Product
-    from src.wms.shared.enums import TransactionType
-    from src.wms.ml.forecasting import ForecastingService
+    from wms.utils.db import get_db
+    from wms.utils.cache import CacheManager
+    from wms.inventory.models import InventoryTransaction, QualityCheck, Supplier, Product
+    from wms.shared.enums import TransactionType
+    from wms.models.forecasting import ForecastingService
     SQLALCHEMY_AVAILABLE = True
 except ImportError:
     Session = None
@@ -65,8 +65,7 @@ except ImportError:
 logger = logging.getLogger(__name__)
 
 # Model storage configuration
-ANOMALY_MODEL_PATH = Path("models/anomaly")
-ANOMALY_MODEL_PATH.mkdir(parents=True, exist_ok=True)
+ANOMALY_MODEL_PATH = Path(os.getenv("ML_MODEL_STORAGE_PATH", "models")) / "anomaly"
 
 class AnomalySeverity(str, Enum):
     """Anomaly severity levels."""

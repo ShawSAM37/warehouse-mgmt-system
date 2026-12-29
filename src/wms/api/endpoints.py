@@ -91,7 +91,10 @@ def get_product(product_code: str, db: Session = Depends(get_db)):
     """Get product with related batches."""
     product = db.query(ORMProduct).options(
         joinedload(ORMProduct.batches)
-    ).filter(ORMProduct.product_code == product_code).first()
+    ).filter(
+        ORMProduct.product_code == product_code,
+        ORMProduct.is_active == True
+    ).first()
     
     if not product:
         raise HTTPException(

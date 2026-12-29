@@ -20,9 +20,9 @@ from sqlalchemy.orm import Session
 from sqlalchemy import inspect
 
 # Project imports
-from src.wms.shared.enums import UserRole
-from src.wms.auth.authentication import get_current_active_user, User
-from src.wms.utils.db import get_db
+from wms.shared.enums import UserRole
+from wms.auth.authentication import get_current_active_user, User
+from wms.utils.db import get_db
 
 # Configure logging
 logger = logging.getLogger(__name__)
@@ -496,7 +496,7 @@ def resource_owner_check(
         
         # Import models dynamically to avoid circular imports
         try:
-            from src.wms.inventory import models as inventory_models
+            from wms.inventory import models as inventory_models
             
             # Map resource types to models
             model_map = {
@@ -592,7 +592,7 @@ class StreamlitAuthz:
         """
         try:
             import streamlit as st
-            from src.wms.auth.authentication import StreamlitAuth
+            from wms.auth.authentication import StreamlitAuth
             
             if not StreamlitAuth.is_authenticated():
                 return False
@@ -629,7 +629,7 @@ class StreamlitAuthz:
         """
         try:
             import streamlit as st
-            from src.wms.auth.authentication import StreamlitAuth
+            from wms.auth.authentication import StreamlitAuth
             
             if not StreamlitAuth.is_authenticated():
                 return False

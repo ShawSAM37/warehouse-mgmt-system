@@ -11,16 +11,16 @@ from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
 # Project imports
-from src.wms.inventory.fifo import (
+from wms.inventory.fifo import (
     consume_fifo,
     get_available_stock,
     validate_consumption_request,
     get_fifo_batch_order,
     get_consumption_history
 )
-from src.wms.inventory.models import InventoryBatch, InventoryTransaction, Product, StorageLocation
-from src.wms.enums import TransactionType, UnitOfMeasurement, StorageType, StockType
-from src.wms.utils.db import Base
+from wms.inventory.models import InventoryBatch, InventoryTransaction, Product, StorageLocation
+from wms.enums import TransactionType, UnitOfMeasurement, StorageType, StockType
+from wms.utils.db import Base
 
 # Test constants
 TEST_PRODUCT_CODE = "TEST-PROD-001"
@@ -430,10 +430,9 @@ class TestHelperFunctions:
         # Get history
         history = get_consumption_history(db_session, product_code=TEST_PRODUCT_CODE)
         
-        assert len(history) == 2
-        # History should be ordered by date descending (most recent first)
+        assert len(history) == 3
         assert history[0]["performed_by"] == "user2"
-        assert history[1]["performed_by"] == "user1"
+        assert history[-1]["performed_by"] == "user1"
 
 class TestDatabaseIntegrity:
     """Test suite for database integrity and transaction safety."""

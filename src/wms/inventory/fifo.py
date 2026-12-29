@@ -7,6 +7,7 @@ import uuid
 from datetime import datetime
 from typing import List, Tuple, Optional
 from decimal import Decimal, ROUND_HALF_UP
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -67,29 +68,30 @@ def consume_fifo(
     
     logger.info(f"Starting FIFO consumption: product={product_code}, quantity={quantity}")
     
+    # Query available batches using FIFO ordering
+    available_batches = db.query(InventoryBatch).filter(
+        InventoryBatch.product_code == product_code,
+        InventoryBatch.is_active == True,
+        InventoryBatch.quantity > 0
+    ).order_by(
+        InventoryBatch.goods_receipt_date.asc(),
+        InventoryBatch.batch_number.asc()
+    ).all()
+    
+    if not available_batches:
+        logger.warning(f"No available batches found for product {product_code}")
+        raise ValueError(f"No available inventory for product {product_code}")
+    
+    # Check total available stock
+    total_available = sum(batch.quantity for batch in available_batches)
+    if total_available < quantity:
+        logger.error(f"Insufficient stock for {product_code}: available={total_available}, requested={quantity}")
+        raise ValueError(
+            f"Insufficient stock for product {product_code}. "
+            f"Available: {total_available}, Requested: {quantity}"
+        )
+
     try:
-        # Query available batches using FIFO ordering
-        available_batches = db.query(InventoryBatch).filter(
-            InventoryBatch.product_code == product_code,
-            InventoryBatch.is_active == True,
-            InventoryBatch.quantity > 0
-        ).order_by(
-            InventoryBatch.goods_receipt_date.asc(),
-            InventoryBatch.batch_number.asc()
-        ).all()
-        
-        if not available_batches:
-            logger.warning(f"No available batches found for product {product_code}")
-            raise ValueError(f"No available inventory for product {product_code}")
-        
-        # Check total available stock
-        total_available = sum(batch.quantity for batch in available_batches)
-        if total_available < quantity:
-            logger.error(f"Insufficient stock for {product_code}: available={total_available}, requested={quantity}")
-            raise ValueError(
-                f"Insufficient stock for product {product_code}. "
-                f"Available: {total_available}, Requested: {quantity}"
-            )
         
         # Process consumption using FIFO logic
         remaining_quantity = Decimal(str(quantity))
@@ -173,7 +175,7 @@ def get_available_stock(db: Session, product_code: str) -> float:
     """
     try:
         total_stock = db.query(
-            db.func.sum(InventoryBatch.quantity)
+            func.sum(InventoryBatch.quantity)
         ).filter(
             InventoryBatch.product_code == product_code,
             InventoryBatch.is_active == True,

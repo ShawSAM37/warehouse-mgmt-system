@@ -24,13 +24,14 @@ from .inventory.schemas import ErrorResponse
 # Configure logging
 def setup_logging() -> logging.Logger:
     """Configure application logging."""
+    handlers = [logging.StreamHandler()]
+    log_file = os.getenv("LOG_FILE")
+    if log_file:
+        handlers.append(logging.FileHandler(log_file))
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-        handlers=[
-            logging.StreamHandler(),
-            logging.FileHandler("warehouse_management.log")
-        ]
+        handlers=handlers
     )
     
     # Configure uvicorn logger
@@ -110,7 +111,7 @@ def setup_exception_handlers(app: FastAPI) -> None:
                 error="Validation Error",
                 message=f"Request validation failed: {str(exc)}",
                 path=str(request.url.path)
-            ).model_dump()
+            ).model_dump(mode="json")
         )
     
     @app.exception_handler(SQLAlchemyError)
@@ -123,7 +124,7 @@ def setup_exception_handlers(app: FastAPI) -> None:
                 error="Database Error",
                 message="A database error occurred. Please try again later.",
                 path=str(request.url.path)
-            ).model_dump()
+            ).model_dump(mode="json")
         )
     
     @app.exception_handler(Exception)
@@ -136,7 +137,7 @@ def setup_exception_handlers(app: FastAPI) -> None:
                 error="Internal Server Error",
                 message="An unexpected error occurred. Please contact support if the problem persists.",
                 path=str(request.url.path)
-            ).model_dump()
+            ).model_dump(mode="json")
         )
 
 def setup_routers(app: FastAPI) -> None:
@@ -302,7 +303,7 @@ if __name__ == "__main__":
     logger.info(f"Reload enabled: {reload}")
     
     uvicorn.run(
-        "src.wms.main:app",
+        "wms.main:app",
         host=host,
         port=port,
         reload=reload,

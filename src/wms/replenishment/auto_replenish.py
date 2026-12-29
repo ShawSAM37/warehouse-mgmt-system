@@ -12,7 +12,7 @@ from typing import Dict, List, Optional, Tuple, Any
 from enum import Enum
 from dataclasses import dataclass
 
-from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks, status
+from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks, Query, status
 from pydantic import BaseModel, Field, validator
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError, IntegrityError
@@ -920,7 +920,7 @@ async def get_product_replenishment_info(
 async def schedule_automatic_replenishment(
     background_tasks: BackgroundTasks,
     strategy: ReplenishmentStrategy = ReplenishmentStrategy.REORDER_POINT,
-    interval_hours: int = Field(24, ge=1, le=168),
+    interval_hours: int = Query(24, ge=1, le=168),
     engine: ReplenishmentEngine = Depends(get_replenishment_engine)
 ):
     """Schedule automatic replenishment cycles."""

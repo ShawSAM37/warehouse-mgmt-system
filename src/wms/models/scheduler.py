@@ -20,11 +20,11 @@ import redis
 from sqlalchemy.orm import Session
 
 # Project imports
-from src.wms.utils.db import get_db
-from src.wms.utils.cache import CacheManager
-from src.wms.ml.forecasting import ForecastingService, batch_forecast
-from src.wms.ml.anomaly import AnomalyDetectionService, batch_anomaly_detection
-from src.wms.inventory.models import Product
+from wms.utils.db import get_db
+from wms.utils.cache import CacheManager
+from wms.models.forecasting import ForecastingService, batch_forecast
+from wms.models.Anomaly import AnomalyDetectionService, batch_anomaly_detection
+from wms.inventory.models import Product
 
 # Configure logging
 logging.basicConfig(

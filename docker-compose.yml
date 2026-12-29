@@ -142,7 +142,7 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: wms-ml-worker
-    command: ["python", "-m", "src.wms.ml.scheduler"]
+    command: ["python", "-m", "wms.models.scheduler"]
     environment:
       DATABASE_URL: postgresql://${DB_USER:-wms}:${DB_PASSWORD:-wms_secure_pass}@db:5432/${DB_NAME:-wms_db}
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_secure_pass}@redis:6379/0
@@ -181,8 +181,9 @@ services:
         max-size: "10m"
         max-file: "3"
 
-  # NEW: Prometheus Monitoring
+  # Optional Prometheus Monitoring (enable with: docker compose --profile monitoring up)
   prometheus:
+    profiles: ["monitoring"]
     image: prom/prometheus:latest
     container_name: wms-prometheus
     command:
@@ -207,8 +208,9 @@ services:
         reservations:
           memory: 256M
 
-  # NEW: Grafana Dashboard
+  # Optional Grafana Dashboard (enable with: docker compose --profile monitoring up)
   grafana:
+    profiles: ["monitoring"]
     image: grafana/grafana:latest
     container_name: wms-grafana
     ports:

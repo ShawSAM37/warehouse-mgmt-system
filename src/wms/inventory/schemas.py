@@ -30,7 +30,7 @@ class ProductBase(BaseModel):
 
 class StorageLocationBase(BaseModel):
     """Base schema for Storage Location."""
-    storage_bin: str = Field(..., max_length=10, description="Storage bin identifier")
+    storage_bin: str = Field(..., max_length=20, description="Storage bin identifier")
     storage_type: StorageType = Field(..., description="Type of storage")
     capacity_total: float = Field(..., gt=0, description="Total capacity in cubic meters")
     capacity_available: float = Field(..., gt=0, description="Available capacity in cubic meters")
@@ -61,7 +61,7 @@ class SupplierBase(BaseModel):
 
 class PurchaseOrderBase(BaseModel):
     """Base schema for Purchase Order."""
-    po_number: str = Field(..., max_length=20, pattern=r'^PO-\d{5,6}$', description="Purchase order number")
+    po_number: str = Field(..., max_length=30, pattern=r'^[A-Za-z0-9\-_]{3,30}$', description="Purchase order number")
     supplier_id: str = Field(..., max_length=20, description="Supplier identifier")
     order_date: datetime = Field(..., description="Order date")
     expected_delivery_date: Optional[datetime] = Field(None, description="Expected delivery date")
@@ -81,10 +81,10 @@ class PurchaseOrderLineItemBase(BaseModel):
 
 class InventoryBatchBase(BaseModel):
     """Base schema for Inventory Batch."""
-    batch_number: str = Field(..., max_length=20, pattern=r'^\d{8}-[A-Z]{3}-\d{4}$', description="Batch number")
+    batch_number: str = Field(..., max_length=50, pattern=r'^[A-Za-z0-9\-_]{3,50}$', description="Batch number")
     product_code: str = Field(..., max_length=20, description="Product code")
     storage_type: StorageType = Field(..., description="Storage type")
-    storage_bin: str = Field(..., max_length=10, description="Storage bin")
+    storage_bin: str = Field(..., max_length=20, description="Storage bin")
     quantity: float = Field(..., gt=0, description="Quantity")
     document_number: Optional[str] = Field(None, max_length=20, description="Document number")
     unit_of_measurement: UnitOfMeasurement = Field(..., description="Unit of measurement")
@@ -122,14 +122,14 @@ class InventoryBatchBase(BaseModel):
 
 class InventoryTransactionBase(BaseModel):
     """Base schema for Inventory Transaction."""
-    transaction_id: str = Field(..., max_length=20, pattern=r'^TRX-\d{8}-\d{3}$', description="Transaction ID")
-    batch_number: str = Field(..., max_length=20, description="Batch number")
+    transaction_id: str = Field(..., max_length=50, pattern=r'^[A-Za-z0-9\-_]{3,50}$', description="Transaction ID")
+    batch_number: str = Field(..., max_length=50, description="Batch number")
     transaction_type: TransactionType = Field(..., description="Transaction type")
     quantity: float = Field(..., gt=0, description="Transaction quantity")
     transaction_date: datetime = Field(..., description="Transaction date")
-    reference_document: Optional[str] = Field(None, max_length=20, description="Reference document")
-    from_location: Optional[str] = Field(None, max_length=10, description="From location")
-    to_location: Optional[str] = Field(None, max_length=10, description="To location")
+    reference_document: Optional[str] = Field(None, max_length=50, description="Reference document")
+    from_location: Optional[str] = Field(None, max_length=20, description="From location")
+    to_location: Optional[str] = Field(None, max_length=20, description="To location")
     performed_by: Optional[str] = Field(None, max_length=50, description="Performed by user")
     notes: Optional[str] = Field(None, description="Transaction notes")
 

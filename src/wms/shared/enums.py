@@ -76,3 +76,15 @@ class InspectionType(str, Enum):
     RANDOM = "Random Sampling"
     COMPLAINT = "Complaint Investigation"
     EXPIRY = "Expiry Check"
+
+class ActiveStatus(str, Enum):
+    """Standardized active status values."""
+    ACTIVE = "Active"
+    INACTIVE = "Inactive"
+
+class UserRole(str, Enum):
+    """Valid RBAC user roles."""
+    ADMIN = "admin"
+    MANAGER = "manager"
+    WORKER = "worker"
+    VIEWER = "viewer"

@@ -55,9 +55,9 @@ except ImportError:
 # Project imports
 try:
     from sqlalchemy.orm import Session
-    from src.wms.utils.db import get_db
-    from src.wms.inventory.models import InventoryTransaction, Product
-    from src.wms.shared.enums import TransactionType
+    from wms.utils.db import get_db
+    from wms.inventory.models import InventoryTransaction, Product
+    from wms.shared.enums import TransactionType
     SQLALCHEMY_AVAILABLE = True
 except ImportError:
     Session = None
@@ -71,8 +71,7 @@ except ImportError:
 logger = logging.getLogger(__name__)
 
 # Model storage configuration
-MODEL_STORAGE_PATH = Path("models/forecasting")
-MODEL_STORAGE_PATH.mkdir(parents=True, exist_ok=True)
+MODEL_STORAGE_PATH = Path(os.getenv("ML_MODEL_STORAGE_PATH", "models")) / "forecasting"
 
 class ForecastingConfig:
     """Configuration for forecasting parameters."""
