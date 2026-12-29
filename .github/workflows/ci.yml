@@ -13,7 +13,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
-      DATABASE_URL: sqlite:///:memory:
+      DATABASE_URL: "sqlite:///:memory:"
       JWT_SECRET_KEY: ci-only-ephemeral-secret-key-not-for-production
       ENVIRONMENT: test
       PYTHONPATH: src
